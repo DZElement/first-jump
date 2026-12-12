@@ -1,13 +1,13 @@
 {
-  "name": "First Jump",
+  "name": "First Jump – Sternennavigation",
   "short_name": "First Jump",
-  "description": "Die ersten Schritte ins Raumschiffzeitalter.",
+  "description": "Offlinefähiges Sternennavigationsspiel im Nahraum der Sonne.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#05070f",
-  "theme_color": "#05070f",
+  "background_color": "#071016",
+  "theme_color": "#071016",
   "icons": [
     {
       "src": "icon.svg",
