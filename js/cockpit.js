@@ -4,61 +4,60 @@
 
   const engine = new global.FirstJumpEngine();
 
-  // DOM-Referenzen
-  const spaceCanvas = document.getElementById('spaceCanvas');
+  // DOM-Referenzen (passend zu index.html)
+  const spaceCanvas = document.getElementById('space-canvas');
   const spaceCtx = spaceCanvas.getContext('2d');
-  const mapCanvas = document.getElementById('mapCanvas');
+  const mapCanvas = document.getElementById('map-canvas');
   const mapCtx = mapCanvas.getContext('2d');
 
-  const hudSystemName = document.getElementById('hudSystemName');
-  const hudModeBadge = document.getElementById('hudModeBadge');
-  const hudSpeed = document.getElementById('hudSpeed');
-  const hudCoords = document.getElementById('hudCoords');
-  const hudHeading = document.getElementById('hudHeading');
-  const hudStatusText = document.getElementById('hudStatusText');
+  const hudSystemName = document.getElementById('hud-system-name');
+  const hudCoords = document.getElementById('hud-coords');
+  const hudHeading = document.getElementById('hud-heading');
+  const hudJumpStatus = document.getElementById('hud-jump-status');
+  const hudModeBadge = document.getElementById('hud-mode-badge');
+  const hudStatusMsg = document.getElementById('hud-status-msg');
 
   // Linkes Display
-  const barEnergy = document.getElementById('barEnergy');
-  const valEnergy = document.getElementById('valEnergy');
-  const barShields = document.getElementById('barShields');
-  const valShields = document.getElementById('valShields');
-  const barWeapons = document.getElementById('barWeapons');
-  const valWeapons = document.getElementById('valWeapons');
-  const barDrive = document.getElementById('barDrive');
-  const valDrive = document.getElementById('valDrive');
-  const barJump = document.getElementById('barJump');
-  const valJump = document.getElementById('valJump');
-  const jumpReadyTag = document.getElementById('jumpReadyTag');
+  const barEnergy = document.getElementById('bar-energy');
+  const valEnergy = document.getElementById('val-energy');
+  const barShields = document.getElementById('bar-shields');
+  const valShields = document.getElementById('val-shields');
+  const barWeapons = document.getElementById('bar-weapons');
+  const valWeapons = document.getElementById('val-weapons');
+  const barEngines = document.getElementById('bar-engines');
+  const valEngines = document.getElementById('val-engines');
+  const barJump = document.getElementById('bar-jump');
+  const valJump = document.getElementById('val-jump');
+  const btnChargeJump = document.getElementById('btn-charge-jump');
+  const btnShieldBoost = document.getElementById('btn-shield-boost');
 
   // Mittleres Display
-  const targetName = document.getElementById('targetName');
-  const targetTypeBadge = document.getElementById('targetTypeBadge');
-  const targetMeta = document.getElementById('targetMeta');
-  const targetDesc = document.getElementById('targetDesc');
+  const btnModeToggle = document.getElementById('btn-mode-toggle');
+  const targetName = document.getElementById('target-name');
+  const targetType = document.getElementById('target-type');
+  const targetDist = document.getElementById('target-dist');
+  const targetDesc = document.getElementById('target-desc');
 
-  const btnModeComputer = document.getElementById('btnModeComputer');
-  const btnModeDirect = document.getElementById('btnModeDirect');
-  const btnCmdAlign = document.getElementById('btnCmdAlign');
-  const btnCmdApproach = document.getElementById('btnCmdApproach');
-  const btnCmdJump = document.getElementById('btnCmdJump');
-  const btnCmdStop = document.getElementById('btnCmdStop');
+  const btnAlign = document.getElementById('btn-align');
+  const btnApproach = document.getElementById('btn-approach');
+  const btnStop = document.getElementById('btn-stop');
+  const btnJump = document.getElementById('btn-jump');
 
   // Steuerung (Joystick & Schubregler)
-  const joystickPad = document.getElementById('joystickPad');
-  const joystickShaft = document.getElementById('joystickShaft');
-  const joystickKnob = document.getElementById('joystickKnob');
-  const throttleTrack = document.getElementById('throttleTrack');
-  const throttleFill = document.getElementById('throttleFill');
-  const throttleHandle = document.getElementById('throttleHandle');
-  const throttleValue = document.getElementById('throttleValue');
+  const joystickPad = document.getElementById('joystick-pad');
+  const joystickShaft = document.getElementById('joystick-shaft');
+  const joystickKnob = document.getElementById('joystick-knob');
+  const throttleTrack = document.getElementById('throttle-track');
+  const throttleFill = document.getElementById('throttle-fill');
+  const throttleHandle = document.getElementById('throttle-handle');
+  const throttleReadout = document.getElementById('throttle-readout');
 
   // Rechtes Display (Wisch-Karte)
-  const mapSwipeArea = document.getElementById('mapSwipeArea');
-  const mapModeLabel = document.getElementById('mapModeLabel');
-  const mapSwipeHint = document.getElementById('mapSwipeHint');
-  const mapDotSystem = document.getElementById('mapDotSystem');
-  const mapDotUniverse = document.getElementById('mapDotUniverse');
-  const mapList = document.getElementById('mapList');
+  const mapTitle = document.getElementById('map-title');
+  const dotSystem = document.getElementById('dot-system');
+  const dotUniverse = document.getElementById('dot-universe');
+  const mapSwipeArea = document.getElementById('map-swipe-area');
+  const mapList = document.getElementById('map-list');
 
   let mapMode = 'system'; // 'system' | 'universe'
   let mapHitTargets = [];
@@ -68,41 +67,68 @@
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const sRect = spaceCanvas.getBoundingClientRect();
-    spaceCanvas.width = Math.max(1, Math.floor(sRect.width * dpr));
-    spaceCanvas.height = Math.max(1, Math.floor(sRect.height * dpr));
-    spaceCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (sRect.width > 0 && sRect.height > 0) {
+      spaceCanvas.width = Math.max(1, Math.floor(sRect.width * dpr));
+      spaceCanvas.height = Math.max(1, Math.floor(sRect.height * dpr));
+      spaceCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
     const mRect = mapCanvas.getBoundingClientRect();
-    mapCanvas.width = Math.max(1, Math.floor(mRect.width * dpr));
-    mapCanvas.height = Math.max(1, Math.floor(mRect.height * dpr));
-    mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (mRect.width > 0 && mRect.height > 0) {
+      mapCanvas.width = Math.max(1, Math.floor(mRect.width * dpr));
+      mapCanvas.height = Math.max(1, Math.floor(mRect.height * dpr));
+      mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
   }
 
   window.addEventListener('resize', resizeCanvases);
   resizeCanvases();
 
-  // --- Modus & Bordcomputer-Buttons ---
-  btnModeComputer.addEventListener('click', () => {
-    engine.setMode('computer');
-    syncModeButtons();
-  });
-
-  btnModeDirect.addEventListener('click', () => {
-    engine.setMode('direct');
-    syncModeButtons();
-  });
-
-  btnCmdAlign.addEventListener('click', () => engine.commandAlign());
-  btnCmdApproach.addEventListener('click', () => engine.commandApproach());
-  btnCmdJump.addEventListener('click', () => engine.commandJump());
-  btnCmdStop.addEventListener('click', () => engine.commandStop());
-
+  // --- Modus & Buttons ---
   function syncModeButtons() {
     const isDirect = engine.mode === 'direct';
-    btnModeDirect.classList.toggle('active', isDirect);
-    btnModeComputer.classList.toggle('active', !isDirect);
+    btnModeToggle.textContent = isDirect ? 'MODUS: DIREKT' : 'MODUS: BORDCOMPUTER';
     hudModeBadge.textContent = isDirect ? 'DIREKT' : 'BORDCOMPUTER';
+    hudModeBadge.classList.toggle('mode-direct', isDirect);
+    hudModeBadge.classList.toggle('mode-computer', !isDirect);
   }
+
+  btnModeToggle.addEventListener('click', () => {
+    engine.setMode(engine.mode === 'direct' ? 'computer' : 'direct');
+    syncModeButtons();
+  });
+
+  btnAlign.addEventListener('click', () => {
+    engine.commandAlign();
+    syncModeButtons();
+  });
+
+  btnApproach.addEventListener('click', () => {
+    engine.commandApproach();
+    syncModeButtons();
+  });
+
+  btnStop.addEventListener('click', () => {
+    engine.commandStop();
+    syncModeButtons();
+  });
+
+  btnJump.addEventListener('click', () => {
+    engine.commandJump();
+    syncModeButtons();
+  });
+
+  btnChargeJump.addEventListener('click', () => {
+    engine.jump.charge = 100;
+    engine.jump.state = 'ready';
+    engine.subsystems.jump = 100;
+    engine.statusMessage = 'Sprungkern manuell auf 100 % geladen';
+  });
+
+  btnShieldBoost.addEventListener('click', () => {
+    engine.subsystems.shields = 100;
+    engine.statusMessage = 'Schild-Fokus aktiviert · 100 %';
+  });
 
   // --- Joystick (Schaft mit Kugelkopf) ---
   let joyActive = false;
@@ -196,14 +222,15 @@
 
   function setMapMode(nextMode) {
     mapMode = nextMode === 'universe' ? 'universe' : 'system';
-    mapModeLabel.textContent = mapMode === 'system' ? 'ZIELE IM SYSTEM' : 'ZIELE IM UNIVERSUM';
-    mapSwipeHint.textContent = mapMode === 'system' ? 'Wischen → Universum' : '← Wischen System';
-    mapDotSystem.classList.toggle('active', mapMode === 'system');
-    mapDotUniverse.classList.toggle('active', mapMode === 'universe');
+    mapTitle.textContent = mapMode === 'system' ? 'ZIELE IM SYSTEM' : 'ZIELE IM UNIVERSUM';
+    dotSystem.classList.toggle('active', mapMode === 'system');
+    dotUniverse.classList.toggle('active', mapMode === 'universe');
     rebuildMapList();
   }
 
-  mapModeLabel.addEventListener('click', () => {
+  dotSystem.addEventListener('click', () => setMapMode('system'));
+  dotUniverse.addEventListener('click', () => setMapMode('universe'));
+  mapTitle.addEventListener('click', () => {
     setMapMode(mapMode === 'system' ? 'universe' : 'system');
   });
 
@@ -216,33 +243,33 @@
     const dx = e.clientX - swipeStartX;
     const dy = e.clientY - swipeStartY;
 
-    // Horizontales Wischen schaltet die Karte um
     if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
       setMapMode(mapMode === 'system' ? 'universe' : 'system');
       return;
     }
 
-    // Kurzes Tippen auf der Karte wählt das nächste Ziel
     if (Math.hypot(dx, dy) < 12) {
       const rect = mapCanvas.getBoundingClientRect();
       const tx = e.clientX - rect.left;
       const ty = e.clientY - rect.top;
-      let best = null;
-      let bestDist = 26;
-      for (const hit of mapHitTargets) {
-        const d = Math.hypot(hit.x - tx, hit.y - ty);
-        if (d < bestDist) {
-          bestDist = d;
-          best = hit;
+      if (tx >= 0 && tx <= rect.width && ty >= 0 && ty <= rect.height) {
+        let best = null;
+        let bestDist = 28;
+        for (const hit of mapHitTargets) {
+          const d = Math.hypot(hit.x - tx, hit.y - ty);
+          if (d < bestDist) {
+            bestDist = d;
+            best = hit;
+          }
         }
-      }
-      if (best) {
-        if (mapMode === 'system') {
-          engine.selectSystemObject(best.id);
-        } else {
-          engine.selectUniverseSystem(best.id);
+        if (best) {
+          if (mapMode === 'system') {
+            engine.selectSystemObject(best.id);
+          } else {
+            engine.selectUniverseSystem(best.id);
+          }
+          rebuildMapList();
         }
-        rebuildMapList();
       }
     }
   });
@@ -255,7 +282,7 @@
       for (const obj of engine.sector.objects) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'map-chip' + (selectedId === obj.id ? ' active' : '');
+        btn.className = 'map-item' + (selectedId === obj.id ? ' selected' : '');
         btn.textContent = obj.name;
         btn.addEventListener('click', () => {
           engine.selectSystemObject(obj.id);
@@ -264,12 +291,11 @@
         mapList.appendChild(btn);
       }
     } else {
-      // Die nächsten 12 Systeme als Schnellwahl (alle 87 sind auf der Karte antippbar)
       const list = engine.systems.slice(0, 14);
       for (const sys of list) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'map-chip' + (selectedId === sys.id ? ' active' : '');
+        btn.className = 'map-item' + (selectedId === sys.id ? ' selected' : '');
         btn.textContent = sys.id === engine.currentSystemId ? `★ ${sys.name}` : sys.name;
         btn.addEventListener('click', () => {
           engine.selectUniverseSystem(sys.id);
@@ -284,11 +310,11 @@
   function renderSpace() {
     const w = spaceCanvas.clientWidth;
     const h = spaceCanvas.clientHeight;
+    if (w <= 0 || h <= 0) return;
     const cx = w / 2;
     const cy = h / 2;
     const fov = Math.min(w, h) * 0.92;
 
-    // Tiefschwarzer Weltraum
     spaceCtx.fillStyle = '#020408';
     spaceCtx.fillRect(0, 0, w, h);
 
@@ -320,7 +346,7 @@
     }
     spaceCtx.globalAlpha = 1;
 
-    // 2. Objekte im aktuellen System (sortiert von fern nach nah)
+    // 2. Objekte im aktuellen System
     if (warp < 0.75) {
       const projected = [];
       for (const obj of engine.sector.objects) {
@@ -365,7 +391,6 @@
           spaceCtx.closePath();
           spaceCtx.fill();
         } else {
-          // Planet / Mond / Asteroid / Stern
           const grad = spaceCtx.createRadialGradient(sx - r * 0.35, sy - r * 0.35, r * 0.1, sx, sy, r);
           grad.addColorStop(0, '#ffffff');
           grad.addColorStop(0.28, obj.color);
@@ -384,7 +409,6 @@
           }
         }
 
-        // Zielrahmen im HUD
         if (engine.selectedTarget && engine.selectedTarget.scope === 'system' && engine.selectedTarget.id === obj.id) {
           const box = Math.max(18, r + 10);
           spaceCtx.strokeStyle = '#38d9f5';
@@ -397,7 +421,7 @@
       }
     }
 
-    // 3. Richtungsanzeige, wenn Ziel außerhalb des Sichtfelds oder ein Sternsystem ist
+    // 3. Richtungsanzeige für Ziel außerhalb des Sichtfelds oder Sternsystem
     const tVec = engine.getTargetVector();
     if (tVec) {
       const cam = engine.dirToCamera(tVec.dx, tVec.dy, tVec.dz);
@@ -431,21 +455,6 @@
         spaceCtx.restore();
       }
     }
-
-    // 4. Dezentes Cockpit-Fadenkreuz
-    spaceCtx.strokeStyle = 'rgba(56, 217, 245, 0.45)';
-    spaceCtx.lineWidth = 1;
-    spaceCtx.beginPath();
-    spaceCtx.arc(cx, cy, 12, 0, Math.PI * 2);
-    spaceCtx.moveTo(cx - 20, cy);
-    spaceCtx.lineTo(cx - 8, cy);
-    spaceCtx.moveTo(cx + 8, cy);
-    spaceCtx.lineTo(cx + 20, cy);
-    spaceCtx.moveTo(cx, cy - 20);
-    spaceCtx.lineTo(cx, cy - 8);
-    spaceCtx.moveTo(cx, cy + 8);
-    spaceCtx.lineTo(cx, cy + 20);
-    spaceCtx.stroke();
   }
 
   function drawBracket(ctx, x, y, s) {
@@ -462,13 +471,13 @@
   function renderMap() {
     const w = mapCanvas.clientWidth;
     const h = mapCanvas.clientHeight;
+    if (w <= 0 || h <= 0) return;
     const cx = w / 2;
     const cy = h / 2;
 
     mapCtx.fillStyle = '#070b10';
     mapCtx.fillRect(0, 0, w, h);
 
-    // Radar-Ringe
     mapCtx.strokeStyle = 'rgba(56, 217, 245, 0.14)';
     mapCtx.lineWidth = 1;
     const maxR = Math.min(cx, cy) - 10;
@@ -482,8 +491,7 @@
     const selectedId = engine.selectedTarget ? engine.selectedTarget.id : null;
 
     if (mapMode === 'system') {
-      const scale = maxR / 560;
-      // Schiff (Dreieck in Kartenmitte oder an Position)
+      const scale = maxR / 460;
       const sx = cx + engine.ship.x * scale;
       const sy = cy + engine.ship.z * scale;
       mapCtx.fillStyle = '#38d9f5';
@@ -510,9 +518,8 @@
         mapHitTargets.push({ id: obj.id, x: ox, y: oy });
       }
     } else {
-      // Universum: 87 reale Sonnensysteme (relativ zum aktuellen System)
       const cur = engine.sector.system;
-      const scale = maxR / 22; // ~22 Lichtjahre Radius
+      const scale = maxR / 22;
       for (const sys of engine.systems) {
         const ox = cx + (sys.x - cur.x) * scale;
         const oy = cy + (sys.z - cur.z) * scale;
@@ -547,12 +554,19 @@
       rebuildMapList();
     }
 
-    hudSystemName.textContent = engine.sector.system.name.toUpperCase();
-    hudSpeed.textContent = `${Math.round(engine.ship.speed)} m/s`;
-    hudCoords.textContent = `X ${Math.round(engine.ship.x)} · Y ${Math.round(engine.ship.y)} · Z ${Math.round(engine.ship.z)}`;
+    hudSystemName.textContent = engine.sector.system.name;
+    hudCoords.textContent = `X:${Math.round(engine.ship.x)} Y:${Math.round(engine.ship.y)} Z:${Math.round(engine.ship.z)}`;
     const deg = ((Math.round((engine.ship.yaw * 180) / Math.PI) % 360) + 360) % 360;
-    hudHeading.textContent = `HDG ${String(deg).padStart(3, '0')}°`;
-    hudStatusText.textContent = engine.statusMessage;
+    hudHeading.textContent = `${String(deg).padStart(3, '0')}° · ${Math.round(engine.ship.speed)} m/s`;
+    hudJumpStatus.textContent =
+      engine.jump.state === 'ready'
+        ? 'SPRUNGKERN BEREIT'
+        : engine.jump.state === 'jumping'
+        ? 'SPRUNG AKTIV'
+        : engine.jump.state === 'aligning'
+        ? 'AUSRICHTUNG…'
+        : `LÄDT ${Math.round(engine.jump.charge)}%`;
+    hudStatusMsg.textContent = engine.statusMessage;
 
     // Linkes Display
     const sub = engine.subsystems;
@@ -561,33 +575,32 @@
     barShields.style.width = `${sub.shields}%`;
     valShields.textContent = `${sub.shields}%`;
     barWeapons.style.width = `${sub.weapons}%`;
-    valWeapons.textContent = `${sub.weapons}%`;
-    barDrive.style.width = `${sub.drive}%`;
-    valDrive.textContent = `${sub.drive}%`;
+    valWeapons.textContent = 'BEREIT';
+    barEngines.style.width = `${Math.round(Math.max(15, engine.ship.throttle * 100))}%`;
+    valEngines.textContent = engine.ship.throttle > 0.05 ? `${Math.round(engine.ship.throttle * 100)}%` : 'NOMINAL';
     barJump.style.width = `${sub.jump}%`;
     valJump.textContent = `${sub.jump}%`;
-    jumpReadyTag.textContent = engine.jump.state === 'ready' ? 'SPRUNG BEREIT' : engine.jump.state === 'jumping' ? 'SPRUNG AKTIV' : 'LÄDT…';
 
     // Schubregler
     const pct = Math.round(engine.ship.throttle * 100);
     throttleFill.style.height = `${pct}%`;
     throttleHandle.style.bottom = `${pct}%`;
-    throttleValue.textContent = `${pct}%`;
+    throttleReadout.textContent = `${pct}%`;
 
     // Mittleres Display (Zielinfo)
     if (engine.selectedTarget) {
       const t = engine.selectedTarget;
       targetName.textContent = t.name;
-      targetTypeBadge.textContent = t.type;
+      targetType.textContent = t.type.toUpperCase();
       if (t.scope === 'system') {
         const d = Math.hypot(t.data.x - engine.ship.x, t.data.y - engine.ship.y, t.data.z - engine.ship.z);
-        targetMeta.textContent = `Distanz: ${Math.round(d)} km · System ${engine.sector.system.name}`;
+        targetDist.textContent = `${d.toFixed(1)} km`;
         targetDesc.textContent = t.data.desc || 'Objekt im aktuellen System.';
       } else {
         const cur = engine.sector.system;
         const ly = Math.hypot(t.data.x - cur.x, t.data.y - cur.y, t.data.z - cur.z);
-        targetMeta.textContent = ly < 0.01 ? 'Aktuelles System' : `Distanz: ${ly.toFixed(2)} Lichtjahre`;
-        targetDesc.textContent = `Sternsystem (${t.data.spectral || 'Stern'}). Mit „Sprung“ ausrichten und springen.`;
+        targetDist.textContent = ly < 0.01 ? 'Aktuelles System' : `${ly.toFixed(2)} Lj`;
+        targetDesc.textContent = `Sternsystem (${t.data.spectral || 'Stern'}). Mit „SPRUNG“ ausrichten und springen.`;
       }
     }
   }
@@ -606,14 +619,8 @@
     requestAnimationFrame(frame);
   }
 
-  // Initialisieren
   setMapMode('system');
   syncModeButtons();
   updateJoystickVisual(0, 0);
   requestAnimationFrame(frame);
-
-  // Service Worker registrieren
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
 })(window);
