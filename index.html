@@ -1,22 +1,192 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#08100f"><meta name="description" content="First Jump — Sternennavigation im Nahraum der Sonne."><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>First Jump · Flugkonsole</title>
-<style>
-:root{color-scheme:dark;--void:#050a0b;--panel:#101a18;--panel-hi:#182522;--edge:#395047;--edge-dim:#24372f;--ink:#d5dfd1;--dim:#829487;--acid:#c4ed9b;--cyan:#85d2c5;--amber:#f3c47b;--red:#ed826f;--mono:'Courier New',monospace;--display:'Trebuchet MS',sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--void);color:var(--ink);font-family:var(--mono);touch-action:manipulation;overscroll-behavior:none}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:1px solid var(--acid);outline-offset:2px}#app{height:100dvh;max-width:1900px;margin:auto;padding:clamp(6px,1vw,14px);display:flex;flex-direction:column;gap:8px}.topbar{height:29px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge-dim);padding:0 3px 6px}.brand{font:700 17px var(--display);letter-spacing:.21em;color:var(--acid)}.brand small{font:9px var(--mono);letter-spacing:.17em;color:var(--dim);margin-left:14px}.topright{display:flex;gap:7px;align-items:center}.sector-tag,.tool{border:1px solid var(--edge-dim);padding:5px 9px;background:#101a18;color:var(--cyan);font-size:9px;letter-spacing:.12em;text-transform:uppercase}.tool{color:var(--dim)}.tool:hover,.tool.active{color:var(--acid);border-color:#6b8f70}.stage{position:relative;flex:6 1 0;min-height:0;border:1px solid #334841;background:radial-gradient(ellipse at 52% 52%,#12211e 0%,#091111 47%,#030708 100%);overflow:hidden}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#9db69b 4px)}#view{width:100%;height:100%;display:block;touch-action:none}.hud{position:absolute;z-index:1;pointer-events:none;text-transform:uppercase;font-size:9px;letter-spacing:.13em;line-height:1.65;color:#9eb0a0;text-shadow:0 1px 5px #000}.hud.tl{top:12px;left:14px}.hud.tr{top:12px;right:14px;text-align:right;color:var(--acid)}.hud.bl{bottom:11px;left:14px;color:#72867b}.reticle{position:absolute;left:50%;top:48%;width:24px;height:24px;transform:translate(-50%,-50%);pointer-events:none;opacity:.5}.reticle:before,.reticle:after{content:"";position:absolute;background:var(--acid)}.reticle:before{width:1px;height:24px;left:11px}.reticle:after{height:1px;width:24px;top:11px}.reticle i{position:absolute;left:9px;top:9px;width:5px;height:5px;border:1px solid var(--acid);border-radius:50%}.view-mark{position:absolute;right:13px;bottom:10px;pointer-events:none;font-size:8px;color:#7e9887;letter-spacing:.14em}.flight-controls{position:absolute;z-index:3;bottom:9px;right:10px;display:none;gap:7px;align-items:end}.direct .flight-controls{display:flex}.stick{position:relative;width:67px;height:54px;border:1px solid #86a6877a;border-radius:50%;background:#0a1613d9;touch-action:none}.stick:before,.stick:after{content:"";position:absolute;background:#819b8650;pointer-events:none}.stick:before{width:1px;height:100%;left:50%}.stick:after{height:1px;width:100%;top:50%}.knob{position:absolute;left:50%;top:50%;width:23px;height:23px;transform:translate(-50%,-50%);border:1px solid var(--acid);border-radius:50%;background:#314936;box-shadow:0 0 10px #a8e49a55;pointer-events:none}.fire-btn{height:32px;border:1px solid #765b48;background:#251a15;color:var(--amber);font-size:8px;letter-spacing:.1em;padding:0 8px}.cockpit{flex:4 1 0;min-height:0;display:grid;grid-template-columns:minmax(165px,.92fr) minmax(300px,1.45fr) minmax(255px,1.35fr);gap:8px}.module{position:relative;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--edge);background:linear-gradient(145deg,#18231f,#0c1413 75%);box-shadow:inset 0 0 0 2px #08100f}.module:before{content:"";position:absolute;left:8px;right:8px;top:3px;height:1px;background:#75877633}.module-head{height:27px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid var(--edge-dim);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#91a296}.module-head b{color:var(--acid);font-weight:normal}.systems{padding:7px 11px;display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:0}.meter-head{display:flex;justify-content:space-between;font-size:9px;color:#b4c3b3;margin-bottom:3px}.track{height:4px;background:#1c2c27;box-shadow:inset 0 1px 1px #000}.fill{height:100%;width:100%;background:var(--acid);box-shadow:0 0 7px #c4ed9b44;transition:width .2s}.fill.amber{background:var(--amber)}.fill.cyan{background:var(--cyan)}.sys-foot{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:3px}.sys-chip{font-size:8px;padding:5px 5px;border:1px solid var(--edge-dim);color:var(--dim);white-space:nowrap}.sys-chip strong{color:var(--cyan);font-weight:normal}.center-module{padding-bottom:6px}.center-head{height:27px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid var(--edge-dim);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#91a296}.mode{border:1px solid #586d59;background:#101b17;color:var(--acid);padding:4px 8px;font-size:8px;letter-spacing:.1em}.target-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px 3px;min-height:39px}.target-name{font:600 15px var(--display);color:var(--amber);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.target-type{margin-top:2px;font-size:8px;color:var(--dim);letter-spacing:.11em}.target-dist{flex:none;font-size:11px;color:var(--amber)}.center-lower{flex:1;min-height:0;display:grid;grid-template-columns:minmax(118px,1fr) 44px minmax(96px,.92fr);align-items:center;gap:6px;padding:2px 12px}.computer-controls{display:flex;flex-wrap:wrap;gap:4px;align-content:center}.command{min-height:27px;padding:5px 7px;border:1px solid #4b6556;background:#15221d;color:#c6d6c4;font-size:8px;letter-spacing:.06em;text-transform:uppercase;flex:1 1 75px}.command.primary{border-color:#866b46;color:var(--amber);background:#241d14}.command:disabled{opacity:.4}.joystick-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}.joystick{width:68px;height:48px;border:1px solid #728e717d;border-radius:50%;background:radial-gradient(ellipse,#172820,#0b1412);position:relative;touch-action:none;overflow:hidden}.joystick:before,.joystick:after{content:"";position:absolute;background:#6d866c55}.joystick:before{width:1px;height:100%;left:50%}.joystick:after{height:1px;width:100%;top:50%}.joystick .knob{width:21px;height:21px}.control-cap{font-size:7px;color:#829486;letter-spacing:.09em;text-align:center}.thrust-control{height:71px;display:flex;align-items:center;justify-content:center;gap:7px}.thrust-control input{appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;width:18px;height:68px;background:transparent;touch-action:none}.thrust-control input::-webkit-slider-runnable-track{width:4px;background:#263b30;border:1px solid #4e6854;border-radius:2px}.thrust-control input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--acid);border:2px solid #d8f2bf;box-shadow:0 0 9px #c4ed9b77;margin-left:-7px}.thrust-control input::-moz-range-track{width:4px;background:#263b30}.thrust-control input::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--acid);border:2px solid #d8f2bf}.thrust-label{writing-mode:vertical-rl;font-size:7px;color:#87998b;letter-spacing:.1em}.center-foot{display:flex;justify-content:space-between;padding:0 12px;font-size:7px;color:#819183;letter-spacing:.08em}.map-module{display:flex;flex-direction:column}.map-label-right{font-size:8px;color:var(--cyan)}.map-wrap{height:43%;min-height:52px;flex:none;position:relative;background:radial-gradient(ellipse at center,#10201c,#0a1311)}#map{display:block;width:100%;height:100%;touch-action:none}.map-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#49644f transparent}.map-list::-webkit-scrollbar{width:4px}.map-list::-webkit-scrollbar-thumb{background:#49644f}.list-item{width:100%;min-height:22px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 9px;border:0;border-top:1px solid #25362e;background:transparent;text-align:left;color:#b8c7b6;font-size:8px}.list-item:hover,.list-item.selected{background:#26372a;color:var(--acid)}.list-item em{font-style:normal;color:#829486;font-size:7px}.map-tabs{height:24px;flex:none;display:flex;border-top:1px solid var(--edge-dim)}.map-tabs button{flex:1;border:0;background:transparent;color:var(--dim);font-size:8px;letter-spacing:.1em}.map-tabs button.active{color:var(--acid);border-bottom:1px solid var(--acid)}.statusbar{height:12px;flex:none;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.11em;color:#65796d;text-transform:uppercase}.toast{position:absolute;z-index:5;top:43px;left:50%;transform:translateX(-50%);padding:7px 11px;border:1px solid #6a896a;background:#14211a;color:var(--acid);font-size:9px;display:none;white-space:nowrap}.toast.show{display:block}.jump{position:fixed;inset:0;z-index:9;display:none;background:#020505}.jump.show{display:block}.jump canvas{position:absolute;inset:0;width:100%;height:100%}.jump-copy{position:absolute;left:0;right:0;top:47%;transform:translateY(-50%);text-align:center;color:#d4ffd5;font:600 clamp(20px,4vw,43px) var(--display);letter-spacing:.2em;text-shadow:0 0 24px #8effb0}.jump-copy small{display:block;margin-top:14px;font:10px var(--mono);color:#83ae91;letter-spacing:.16em}
-@media(max-height:560px){#app{gap:5px;padding:5px}.topbar{height:24px}.brand{font-size:15px}.stage{flex:6 1 0}.cockpit{flex:4 1 0;gap:5px}.module-head,.center-head{height:22px}.systems{gap:4px;padding:4px 8px}.target-row{min-height:32px;padding:4px 8px}.center-lower{padding:0 7px}.statusbar{display:none}.map-wrap{height:39%}.command{min-height:23px;padding:3px 5px}}
-@media(max-width:760px){#app{padding:5px;gap:5px}.topbar{height:25px}.brand{font-size:14px}.brand small{font-size:7px;margin-left:6px}.sector-tag{display:none}.tool{font-size:8px;padding:4px 7px}.cockpit{grid-template-columns:minmax(112px,.78fr) minmax(210px,1.3fr) minmax(174px,1fr);gap:4px}.module-head,.center-head{padding:0 6px;font-size:8px}.systems{padding:5px 7px;gap:5px}.meter-head{font-size:8px}.sys-chip{font-size:7px;padding:4px 3px}.center-lower{grid-template-columns:minmax(92px,1fr) 58px minmax(67px,.7fr);gap:3px;padding:2px 6px}.joystick{width:55px;height:43px}.command{font-size:7px;flex-basis:61px;padding:4px}.target-name{font-size:13px}.target-row{padding:5px 7px}.map-wrap{height:38%}.list-item{font-size:7px;min-height:19px;padding:2px 6px}.map-tabs button{font-size:7px}.hud{font-size:8px}}
-@media(max-width:560px){.cockpit{grid-template-columns:.78fr 1.25fr 1fr}.center-lower{grid-template-columns:minmax(70px,1fr) 48px minmax(50px,.58fr)}.computer-controls .command{flex-basis:56px}.joystick{width:47px;height:39px}.thrust-control{gap:3px}.target-dist{font-size:9px}.sys-foot{grid-template-columns:1fr}.sys-chip{padding:3px}}
-@media(max-height:390px){.hud.tl,.hud.tr{top:5px}.hud.bl{bottom:5px}.target-blurb{display:none}}
-</style></head>
-<body><main id="app" class="computer">
-<header class="topbar"><div class="brand">FIRST JUMP<small>FLUGKONSOLE / SOL-01</small></div><div class="topright"><span class="sector-tag" id="sectorTag">SEKTOR · SOL</span><button class="tool" id="cameraBtn" type="button">◎ COCKPIT</button><button class="tool" id="fullBtn" type="button">⛶ VOLL</button></div></header>
-<section class="stage" id="stage"><canvas id="view" aria-label="Sternenraumansicht: Ziele antippen, Ansicht ziehen"></canvas><div class="hud tl" id="flightHint">SOL · ERDBAHN<br>FLUGSYSTEM ONLINE</div><div class="hud tr" id="readout">KURS 000 / 000<br>SCHUB 000%</div><div class="hud bl" id="coords">X +0.0 · Y +0.0 · Z +0.0 AU</div><div class="reticle"><i></i></div><div class="view-mark" id="viewMark">KAMPFANSICHT / HUD</div><div class="flight-controls"><button class="fire-btn" id="fireBtn" type="button">FEUER</button></div><div class="toast" id="toast"></div></section>
-<section class="cockpit">
-<article class="module"><div class="module-head"><span>Schiffssysteme</span><b id="shipCode">A–01</b></div><div class="systems"><div><div class="meter-head"><span>WAFFEN</span><span id="weaponVal">100%</span></div><div class="track"><div class="fill amber" id="weaponBar"></div></div></div><div><div class="meter-head"><span>ENERGIE</span><span id="energyVal">100%</span></div><div class="track"><div class="fill cyan" id="energyBar"></div></div></div><div><div class="meter-head"><span>SCHILDE</span><span id="shieldVal">100%</span></div><div class="track"><div class="fill" id="shieldBar"></div></div></div><div><div class="meter-head"><span>SPRUNGKERN</span><span id="chargeVal">BEREIT</span></div><div class="track"><div class="fill amber" id="chargeBar"></div></div></div><div class="sys-foot"><div class="sys-chip">ANTRIEB <strong id="engineState">LEERLAUF</strong></div><div class="sys-chip">SCHUB <strong id="thrustPct">000%</strong></div></div></div></article>
-<article class="module center-module"><div class="center-head"><span>Zielerfassung</span><button class="mode" id="modeBtn" type="button">⌘ BORDCOMPUTER</button></div><div class="target-row"><div style="min-width:0"><div class="target-name" id="targetName">Erde</div><div class="target-type" id="targetType">PLANET · HEIMATWELT</div></div><div class="target-dist" id="targetDist">1.00 AU</div></div><div class="center-lower"><div class="computer-controls" id="computerControls"><button class="command" id="courseBtn" type="button">KURS AUF ZIEL</button><button class="command" id="stopBtn" type="button">ANHALTEN</button><button class="command primary" id="jumpBtn" type="button">SPRUNG LADEN / STARTEN</button></div><div class="joystick-wrap"><div class="joystick" id="stick" aria-label="Joystick: links/rechts drehen, hoch/runter nicken"><div class="knob" id="knob"></div></div><span class="control-cap">PITCH / YAW</span></div><label class="thrust-control"><span class="thrust-label">SCHUB</span><input id="throttle" type="range" min="0" max="100" value="0" aria-label="Schubsteller"></label></div><div class="center-foot"><span id="targetFoot">ZIEL ANTIPPEN · KURS BESTÄTIGEN</span><span>FLUGMODUS <b id="modeLabel">BORD</b></span></div></article>
-<article class="module map-module"><div class="module-head"><span id="mapHeading">Ziele im System</span><span class="map-label-right" id="mapMeta">SOL · 0 AU</span></div><div class="map-wrap"><canvas id="map" aria-label="Karte, antippen zum Wählen, horizontal wischen zum Seitenwechsel"></canvas></div><div class="map-list" id="mapList"></div><div class="map-tabs"><button class="active" id="systemTab" type="button">SYSTEM</button><button id="universeTab" type="button">UNIVERSUM · 87</button></div></article>
-</section><footer class="statusbar"><span>3D-RAUMNAVIGATION · TOUCH / MULTITOUCH AKTIV</span><span id="status">FLUGSYSTEM BEREIT · OFFLINE</span></footer></main>
-<div class="jump" id="jump"><canvas id="jumpCanvas"></canvas><div class="jump-copy" id="jumpCopy">SPRUNGKERN LÄDT<small>SEKTORAUSRICHTUNG · RAUMKRÜMMUNG</small></div></div>
-<script src="sterne.js"></script><script src="sektor.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
-</body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>First Jump</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="css/cockpit.css" />
+</head>
+<body>
+  <div id="cockpit-root">
+    <!-- SICHTFENSTER OBEN (Fester Blick aus dem Cockpit ins All) -->
+    <section id="viewport-section" aria-label="Cockpit-Sichtfenster">
+      <canvas id="space-canvas"></canvas>
+
+      <!-- Kanzelstreben (Hard-Sci-Fi Rahmen) -->
+      <svg class="canopy-frame" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="strutMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2b3644" />
+            <stop offset="50%" stop-color="#141b24" />
+            <stop offset="100%" stop-color="#0a0e14" />
+          </linearGradient>
+        </defs>
+        <!-- Obere Kanzelkante -->
+        <polygon points="0,0 1000,0 960,26 40,26" fill="url(#strutMetal)" stroke="#3b4c60" stroke-width="1.5" />
+        <!-- Linke schräge Strebe -->
+        <polygon points="0,0 44,24 138,500 0,500" fill="url(#strutMetal)" stroke="#3b4c60" stroke-width="1.5" opacity="0.92" />
+        <!-- Rechte schräge Strebe -->
+        <polygon points="1000,0 956,24 862,500 1000,500" fill="url(#strutMetal)" stroke="#3b4c60" stroke-width="1.5" opacity="0.92" />
+        <!-- Feine innere Kanzel-Kontur -->
+        <polyline points="138,500 44,24 956,24 862,500" fill="none" stroke="rgba(56,217,245,0.22)" stroke-width="1.5" />
+      </svg>
+
+      <!-- Minimalistisches Cockpit-HUD -->
+      <div class="hud-top">
+        <div class="hud-chip">
+          <span class="hud-label">SYSTEM</span>
+          <span id="hud-system-name" class="hud-value">Sol</span>
+          <span id="hud-coords" class="hud-sub">X:0 Y:0 Z:0</span>
+        </div>
+
+        <div class="hud-chip hud-center">
+          <span class="hud-label">KURS / SCHUB</span>
+          <span id="hud-heading" class="hud-value">000° · 0 m/s</span>
+          <span id="hud-jump-status" class="hud-sub">SPRUNGKERN BEREIT</span>
+        </div>
+
+        <div class="hud-chip hud-right">
+          <span class="hud-label">STEUERUNG</span>
+          <span id="hud-mode-badge" class="hud-value mode-computer">BORDCOMPUTER</span>
+          <span id="hud-status-msg" class="hud-sub">SYSTEME NOMINAL</span>
+        </div>
+      </div>
+
+      <!-- Mittiges Fadenkreuz -->
+      <div class="reticle" aria-hidden="true">
+        <div class="reticle-ring"></div>
+        <div class="reticle-dot"></div>
+      </div>
+    </section>
+
+    <!-- DURCHGEHENDE KONSOLE UNTEN -->
+    <section id="console-section" aria-label="Cockpit-Konsole">
+      <div class="console-bezel"></div>
+
+      <div class="console-grid">
+        <!-- LINKES DISPLAY: SCHIFFSSYSTEME -->
+        <div id="display-systems" class="mfd-panel">
+          <header class="mfd-header">
+            <span class="mfd-title">SCHIFFSSYSTEME</span>
+            <span class="mfd-tag">SYS-01</span>
+          </header>
+          <div class="mfd-body systems-body">
+            <div class="sys-row">
+              <span>ENERGIE</span>
+              <div class="bar-track"><div id="bar-energy" class="bar-fill cyan" style="width:94%"></div></div>
+              <span id="val-energy" class="sys-val">94%</span>
+            </div>
+            <div class="sys-row">
+              <span>SCHILDE</span>
+              <div class="bar-track"><div id="bar-shields" class="bar-fill cyan" style="width:100%"></div></div>
+              <span id="val-shields" class="sys-val">100%</span>
+            </div>
+            <div class="sys-row">
+              <span>WAFFEN</span>
+              <div class="bar-track"><div id="bar-weapons" class="bar-fill amber" style="width:82%"></div></div>
+              <span id="val-weapons" class="sys-val">BEREIT</span>
+            </div>
+            <div class="sys-row">
+              <span>ANTRIEB</span>
+              <div class="bar-track"><div id="bar-engines" class="bar-fill cyan" style="width:65%"></div></div>
+              <span id="val-engines" class="sys-val">NOMINAL</span>
+            </div>
+            <div class="sys-row">
+              <span>SPRUNGKERN</span>
+              <div class="bar-track"><div id="bar-jump" class="bar-fill green" style="width:100%"></div></div>
+              <span id="val-jump" class="sys-val">100%</span>
+            </div>
+            <div class="sys-actions">
+              <button id="btn-charge-jump" class="mfd-btn" type="button">KERN LADEN</button>
+              <button id="btn-shield-boost" class="mfd-btn" type="button">SCHILD-FOKUS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MITTE: ZIELDISPLAY + JOYSTICK & SCHUBREGLER -->
+        <div class="center-column">
+          <!-- Mittleres Display: Zielinfo & Bordcomputer -->
+          <div id="display-target" class="mfd-panel">
+            <header class="mfd-header">
+              <span class="mfd-title">ZIELERFASSUNG</span>
+              <button id="btn-mode-toggle" class="mode-switch" type="button">MODUS: BORDCOMPUTER</button>
+            </header>
+            <div class="mfd-body target-body">
+              <div class="target-info">
+                <div id="target-name" class="target-name">Erde</div>
+                <div class="target-meta">
+                  <span id="target-type">PLANET</span>
+                  <span>·</span>
+                  <span id="target-dist">0.0 km</span>
+                </div>
+                <div id="target-desc" class="target-desc">Heimatwelt im Sol-System</div>
+              </div>
+              <div class="computer-actions">
+                <button id="btn-align" class="mfd-btn" type="button">AUSRICHTEN</button>
+                <button id="btn-approach" class="mfd-btn" type="button">ANFLUG</button>
+                <button id="btn-stop" class="mfd-btn" type="button">STOPP</button>
+                <button id="btn-jump" class="mfd-btn accent" type="button">SPRUNG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Physische Steuerung mittig: Joystick + Schubregler -->
+          <div id="flight-controls" aria-label="Flugsteuerung">
+            <div class="control-housing joystick-housing">
+              <div class="control-label">STEUERKNÜPPEL</div>
+              <div id="joystick-pad" class="joystick-pad">
+                <div class="joystick-socket"></div>
+                <div id="joystick-shaft" class="joystick-shaft"></div>
+                <div id="joystick-knob" class="joystick-knob"></div>
+              </div>
+            </div>
+
+            <div class="control-housing throttle-housing">
+              <div class="control-label">SCHUB</div>
+              <div id="throttle-track" class="throttle-track">
+                <div class="throttle-ticks"></div>
+                <div id="throttle-fill" class="throttle-fill"></div>
+                <div id="throttle-handle" class="throttle-handle"></div>
+              </div>
+              <div id="throttle-readout" class="throttle-readout">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECHTES DISPLAY: KARTE (SYSTEM / UNIVERSUM PER WISCHEN) -->
+        <div id="display-map" class="mfd-panel">
+          <header class="mfd-header">
+            <span id="map-title" class="mfd-title">ZIELE IM SYSTEM</span>
+            <div class="map-dots" aria-label="Kartenansicht umschalten">
+              <button id="dot-system" class="map-dot active" type="button" title="Ziele im System"></button>
+              <button id="dot-universe" class="map-dot" type="button" title="Ziele im Universum"></button>
+            </div>
+          </header>
+          <div id="map-swipe-area" class="mfd-body map-body">
+            <canvas id="map-canvas"></canvas>
+            <div id="map-list" class="map-list"></div>
+            <div class="swipe-hint">◀ Wischen: System / Universum ▶</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="sterne.js"></script>
+  <script src="js/sectors.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/cockpit.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

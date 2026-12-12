@@ -1,5 +1,34 @@
-const CACHE='first-jump-v3';
-const FILES=['./','./index.html','./sektor.js','./sterne.js','./manifest.json','./icon.svg'];
-self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await self.skipWaiting()})()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
-self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;const networkFirst=req.mode==='navigate'||/\.(?:html|js)$/.test(url.pathname);event.respondWith((async()=>{const cache=await caches.open(CACHE);if(networkFirst){try{const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response}catch{const cached=await cache.match(req)||await cache.match('./index.html');return cached||Response.error()}}const cached=await cache.match(req);if(cached)return cached;try{const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response}catch{return Response.error()}})())});
+const CACHE_NAME = 'first-jump-cockpit-v1';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.svg',
+  './sterne.js',
+  './css/cockpit.css',
+  './js/sectors.js',
+  './js/engine.js',
+  './js/cockpit.js'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});
