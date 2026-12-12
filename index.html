@@ -26,13 +26,9 @@
             <stop offset="100%" stop-color="#0a0e14" />
           </linearGradient>
         </defs>
-        <!-- Obere Kanzelkante -->
         <polygon points="0,0 1000,0 960,26 40,26" fill="url(#strutMetal)" stroke="#3b4c60" stroke-width="1.5" />
-        <!-- Linke schräge Strebe -->
         <polygon points="0,0 44,24 138,500 0,500" fill="url(#strutMetal)" stroke="#3b4c60" stroke-width="1.5" opacity="0.92" />
-        <!-- Rechte schräge Strebe -->
         <polygon points="1000,0 956,24 862,500 1000,500" fill="url(#strutMetal)" stroke="#3b4c60" stroke-width="1.5" opacity="0.92" />
-        <!-- Feine innere Kanzel-Kontur -->
         <polyline points="138,500 44,24 956,24 862,500" fill="none" stroke="rgba(56,217,245,0.22)" stroke-width="1.5" />
       </svg>
 
@@ -64,12 +60,23 @@
       </div>
     </section>
 
-    <!-- DURCHGEHENDE KONSOLE UNTEN -->
+    <!-- DURCHGEHENDE KONSOLE UNTEN: SCHUB LINKS · 3 DISPLAYS MITTE · KNÜPPEL RECHTS -->
     <section id="console-section" aria-label="Cockpit-Konsole">
       <div class="console-bezel"></div>
 
       <div class="console-grid">
-        <!-- LINKES DISPLAY: SCHIFFSSYSTEME -->
+        <!-- GANZ LINKS: SCHUBREGLER -->
+        <div class="control-housing throttle-housing" aria-label="Schubregler">
+          <div class="control-label">SCHUB</div>
+          <div id="throttle-track" class="throttle-track">
+            <div class="throttle-ticks"></div>
+            <div id="throttle-fill" class="throttle-fill"></div>
+            <div id="throttle-handle" class="throttle-handle"></div>
+          </div>
+          <div id="throttle-readout" class="throttle-readout">0%</div>
+        </div>
+
+        <!-- DISPLAY 1: SCHIFFSSYSTEME -->
         <div id="display-systems" class="mfd-panel">
           <header class="mfd-header">
             <span class="mfd-title">SCHIFFSSYSTEME</span>
@@ -108,57 +115,32 @@
           </div>
         </div>
 
-        <!-- MITTE: ZIELDISPLAY + JOYSTICK & SCHUBREGLER -->
-        <div class="center-column">
-          <!-- Mittleres Display: Zielinfo & Bordcomputer -->
-          <div id="display-target" class="mfd-panel">
-            <header class="mfd-header">
-              <span class="mfd-title">ZIELERFASSUNG</span>
-              <button id="btn-mode-toggle" class="mode-switch" type="button">MODUS: BORDCOMPUTER</button>
-            </header>
-            <div class="mfd-body target-body">
-              <div class="target-info">
-                <div id="target-name" class="target-name">Erde</div>
-                <div class="target-meta">
-                  <span id="target-type">PLANET</span>
-                  <span>·</span>
-                  <span id="target-dist">0.0 km</span>
-                </div>
-                <div id="target-desc" class="target-desc">Heimatwelt im Sol-System</div>
+        <!-- DISPLAY 2: ZIELERFASSUNG & BORDCOMPUTER -->
+        <div id="display-target" class="mfd-panel">
+          <header class="mfd-header">
+            <span class="mfd-title">ZIELERFASSUNG</span>
+            <button id="btn-mode-toggle" class="mode-switch" type="button">MODUS: BORDCOMPUTER</button>
+          </header>
+          <div class="mfd-body target-body">
+            <div class="target-info">
+              <div id="target-name" class="target-name">Erde</div>
+              <div class="target-meta">
+                <span id="target-type">PLANET</span>
+                <span>·</span>
+                <span id="target-dist">0.0 km</span>
               </div>
-              <div class="computer-actions">
-                <button id="btn-align" class="mfd-btn" type="button">AUSRICHTEN</button>
-                <button id="btn-approach" class="mfd-btn" type="button">ANFLUG</button>
-                <button id="btn-stop" class="mfd-btn" type="button">STOPP</button>
-                <button id="btn-jump" class="mfd-btn accent" type="button">SPRUNG</button>
-              </div>
+              <div id="target-desc" class="target-desc">Heimatwelt im Sol-System</div>
             </div>
-          </div>
-
-          <!-- Physische Steuerung mittig: Joystick + Schubregler -->
-          <div id="flight-controls" aria-label="Flugsteuerung">
-            <div class="control-housing joystick-housing">
-              <div class="control-label">STEUERKNÜPPEL</div>
-              <div id="joystick-pad" class="joystick-pad">
-                <div class="joystick-socket"></div>
-                <div id="joystick-shaft" class="joystick-shaft"></div>
-                <div id="joystick-knob" class="joystick-knob"></div>
-              </div>
-            </div>
-
-            <div class="control-housing throttle-housing">
-              <div class="control-label">SCHUB</div>
-              <div id="throttle-track" class="throttle-track">
-                <div class="throttle-ticks"></div>
-                <div id="throttle-fill" class="throttle-fill"></div>
-                <div id="throttle-handle" class="throttle-handle"></div>
-              </div>
-              <div id="throttle-readout" class="throttle-readout">0%</div>
+            <div class="computer-actions">
+              <button id="btn-align" class="mfd-btn" type="button">AUSRICHTEN</button>
+              <button id="btn-approach" class="mfd-btn" type="button">ANFLUG</button>
+              <button id="btn-stop" class="mfd-btn" type="button">STOPP</button>
+              <button id="btn-jump" class="mfd-btn accent" type="button">SPRUNG</button>
             </div>
           </div>
         </div>
 
-        <!-- RECHTES DISPLAY: KARTE (SYSTEM / UNIVERSUM PER WISCHEN) -->
+        <!-- DISPLAY 3: KARTE (SYSTEM / UNIVERSUM PER WISCHEN) -->
         <div id="display-map" class="mfd-panel">
           <header class="mfd-header">
             <span id="map-title" class="mfd-title">ZIELE IM SYSTEM</span>
@@ -171,6 +153,16 @@
             <canvas id="map-canvas"></canvas>
             <div id="map-list" class="map-list"></div>
             <div class="swipe-hint">◀ Wischen: System / Universum ▶</div>
+          </div>
+        </div>
+
+        <!-- GANZ RECHTS: STEUERKNÜPPEL -->
+        <div class="control-housing joystick-housing" aria-label="Steuerknüppel">
+          <div class="control-label">STEUERKNÜPPEL</div>
+          <div id="joystick-pad" class="joystick-pad">
+            <div class="joystick-socket"></div>
+            <div id="joystick-shaft" class="joystick-shaft"></div>
+            <div id="joystick-knob" class="joystick-knob"></div>
           </div>
         </div>
       </div>

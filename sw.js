@@ -1,4 +1,4 @@
-const CACHE_NAME = 'first-jump-cockpit-v1';
+const CACHE_NAME = 'first-jump-cockpit-v4';
 const ASSETS = [
   './',
   './index.html',
