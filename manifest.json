@@ -1,12 +1,12 @@
 {
-  "name": "First Jump – Sternennavigation",
+  "name": "First Jump",
   "short_name": "First Jump",
-  "description": "Offlinefähiges dreidimensionales Sternennavigationsspiel im Nahraum der Sonne.",
+  "description": "Offlinefähige Sternennavigation im Nahraum der Sonne.",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#070d11",
-  "theme_color": "#070d11",
+  "background_color": "#050a0b",
+  "theme_color": "#08100f",
   "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
 }
